@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CREACTIVO | High-Performance Industrial Footwear</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* PALETA INDUSTRIAL PREMIUM: CARBÓN, ACERO Y NARANJA DE SEGURIDAD */
+            --luxury-white: #ffffff;
+            --premium-bg: #f8f9fa;         
+            --studio-gray: #e9ecef;        
+            --carbon-ink: #11161e;         
+            --engineering-orange: #e67e22;   
+            --orange-light: rgba(230, 126, 34, 0.08);
+            --text-body: #343a40;          
+            --text-muted: #6c757d;         
+            --border-refined: #dee2e6;     
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-body); background-color: var(--luxury-white); -webkit-font-smoothing: antialiased; }
+
+        .tech-font, .logo, .sku-indicator, .spec-label, .btn-action-core, .metric, .filter-cell, .drawer-heading, .size-selector-label {
+            font-family: 'Chakra Petch', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* NAV CORPORATIVO PREMIUM */
+        nav { 
+            background: var(--luxury-white); padding: 20px 6%; display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-refined); gap: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.01);
+        }
+        .logo { font-size: 1.1rem; color: var(--carbon-ink); font-weight: 700; cursor: pointer; letter-spacing: 4px; display: flex; align-items: center; gap: 8px; }
+        .logo span { color: var(--engineering-orange); }
+        
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: color 0.2s; position: relative; padding: 5px 0; }
+        .nav-links a:hover, .nav-links a.active { color: var(--carbon-ink); }
+        .nav-links a.active::after { content: ''; position: absolute; bottom: -24px; left: 0; width: 100%; height: 2px; background: var(--engineering-orange); }
+        
+        /* BUSCADOR ESTILO ESTUDIO */
+        .search-wrapper-top { flex: 1; max-width: 340px; position: relative; }
+        .search-wrapper-top input { width: 100%; padding: 11px 12px 11px 40px; border: 1px solid var(--border-refined); background: var(--premium-bg); color: var(--carbon-ink); font-size: 0.8rem; font-family: 'Inter', sans-serif; transition: all 0.3s; border-radius: 4px; }
+        .search-wrapper-top input:focus { border-color: var(--engineering-orange); background: var(--luxury-white); box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.08); }
+        .search-wrapper-top i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.85rem; }
+
+        .cart-trigger { position: relative; cursor: pointer; color: var(--carbon-ink); font-size: 1rem; background: var(--premium-bg); width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; border-radius: 4px; border: 1px solid var(--border-refined); }
+        .cart-trigger:hover { background: var(--carbon-ink); color: var(--luxury-white); border-color: var(--carbon-ink); }
+        .cart-badge-count { position: absolute; top: -5px; right: -5px; background: var(--engineering-orange); color: var(--luxury-white); font-size: 0.65rem; font-weight: 700; padding: 2px 6px; font-family: 'Chakra Petch'; border-radius: 10px; }
+
+        .hamburger { display: none; color: var(--carbon-ink); font-size: 1.2rem; cursor: pointer; }
+
+        /* BARRA DE BÚSQUEDA MÓVIL CLARA */
+        .mobile-search-strip {
+            display: none;
+            background: var(--premium-bg);
+            padding: 12px 5%;
+            border-bottom: 1px solid var(--border-refined);
+            position: relative;
+        }
+        .mobile-search-strip i {
+            position: absolute;
+            left: calc(5% + 15px);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .mobile-search-strip input {
+            width: 100%;
+            padding: 12px 15px 12px 42px;
+            background: var(--luxury-white);
+            border: 1px solid var(--border-refined);
+            color: var(--carbon-ink);
+            font-size: 0.85rem;
+            border-radius: 4px;
+        }
+
+        /* TAB BAR MÓVIL SUTIL */
+        .mobile-engineering-tabs { position: fixed; bottom: 0; left: 0; right: 0; height: 65px; background: var(--luxury-white); border-top: 1px solid var(--border-refined); display: none; justify-content: space-around; align-items: center; z-index: 1010; box-shadow: 0 -4px 20px rgba(0,0,0,0.02); }
+        .tab-node { display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); text-decoration: none; font-size: 0.65rem; font-weight: 600; cursor: pointer; width: 100%; height: 100%; gap: 4px; letter-spacing: 0.5px; }
+        .tab-node.active { color: var(--engineering-orange); background: var(--premium-bg); }
+        .tab-node i { font-size: 1.1rem; }
+
+        /* HERO CLEAN & CORPORATE */
+        .hero-banner { 
+            height: 25vh; background: linear-gradient(90deg, rgba(255,255,255,1) 40%, rgba(255,255,255,0.7) 100%), url('https://images.unsplash.com/photo-1549487349-4d5886616422?q=80&w=1400') center/cover;
+            display: flex; align-items: center; padding: 0 8%; color: var(--carbon-ink); border-bottom: 1px solid var(--border-refined);
+        }
+        .hero-banner.performance-bg { background: linear-gradient(90deg, rgba(255,255,255,1) 40%, rgba(255,255,255,0.7) 100%), url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1400') center/cover; }
+        .hero-meta h1 { font-family: 'Chakra Petch', sans-serif; font-size: 1.8rem; font-weight: 700; letter-spacing: 1px; color: var(--carbon-ink); }
+        .hero-meta p { font-size: 0.85rem; color: var(--text-body); margin-top: 8px; font-weight: 400; max-width: 550px; }
+
+        /* SECCIONES DE CONTENIDO */
+        .view-segment { display: none; background: var(--premium-bg); min-height: 80vh; }
+        .view-segment.active { display: block; }
+        
+        .grid-header { padding: 45px 8% 15px; display: flex; align-items: flex-end; justify-content: space-between; background: var(--premium-bg); }
+        .grid-title-block { border-left: 3px solid var(--engineering-orange); padding-left: 15px; }
+        .grid-title-block span { font-size: 0.65rem; color: var(--engineering-orange); display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .grid-title-block h2 { font-size: 1.2rem; font-weight: 700; color: var(--carbon-ink); letter-spacing: -0.3px; }
+
+        /* ARQUITECTURA DE TARJETAS PREMIUM REFORZADA */
+        .industrial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 15px 8% 60px; background: var(--premium-bg); }
+        .automotive-card { background: var(--luxury-white); border: 1px solid var(--border-refined); display: flex; flex-direction: column; position: relative; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); height: 100%; border-radius: 6px; overflow: hidden; }
+        .automotive-card:hover { border-color: rgba(230, 126, 34, 0.25); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.02); }
+        
+        /* ZONA MULTIMEDIA EN BLANCO RADIANTE CON TRATAMIENTO DE FONDOS */
+        .card-media-zone { background: #fdfdfd; aspect-ratio: 16/12; display: flex; align-items: center; justify-content: center; padding: 24px; position: relative; overflow: hidden; border-bottom: 1px solid var(--studio-gray); }
+        .card-media-zone img { max-width: 85%; max-height: 85%; object-fit: contain; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1; }
+        .automotive-card:hover .card-media-zone img { transform: scale(1.05); }
+        
+        .spec-tier-badge { position: absolute; bottom: 12px; right: 12px; background: var(--orange-light); color: var(--engineering-orange); font-size: 0.6rem; font-weight: 700; padding: 4px 8px; border-radius: 3px; border: 1px solid rgba(230, 126, 34, 0.15); z-index: 2; }
+
+        /* CONTENEDOR DE CUERPO */
+        .card-body-zone { padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: var(--luxury-white); }
+        
+        .card-header-block { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; width: 100%; gap: 10px; }
+        .card-manufacturer { font-size: 0.68rem; font-weight: 700; color: var(--engineering-orange); letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sku-indicator { background: var(--premium-bg); color: var(--text-body); padding: 3px 6px; font-size: 0.58rem; font-weight: 600; border: 1px solid var(--border-refined); border-radius: 3px; white-space: nowrap; }
+
+        .card-body-zone h4 { 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            color: var(--carbon-ink); 
+            line-height: 1.4; 
+            margin-bottom: 14px; 
+            height: 40px; 
+            overflow: hidden; 
+            display: -webkit-box; 
+            -webkit-line-clamp: 2; 
+            -webkit-box-orient: vertical; 
+            cursor: pointer; 
+            transition: color 0.2s; 
+        }
+        .card-body-zone h4:hover { color: var(--engineering-orange); }
+        
+        .card-meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-top: 12px; border-top: 1px solid var(--border-refined); }
+        .price-tag { font-size: 1.05rem; font-weight: 700; color: var(--carbon-ink); font-family: 'Chakra Petch', sans-serif; }
+        .availability-status { font-size: 0.6rem; font-weight: 700; padding: 3px 8px; background: #e6f7ff; color: #0052cc; text-transform: uppercase; letter-spacing: 0.5px; border-radius: 3px; }
+        .availability-status.status-low { background: #fff7e6; color: #d46b08; }
+        .availability-status.status-none { background: #f5f5f5; color: #595959; }
+
+        .btn-action-core { width: 100%; background: var(--carbon-ink); color: var(--luxury-white); padding: 13px; border: none; font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-align: center; border-radius: 4px; letter-spacing: 2px; }
+        .btn-action-core:hover { background: var(--engineering-orange); color: var(--luxury-white); }
+        .btn-action-core.disabled-state { background: #f1f3f5 !important; color: #dee2e6 !important; cursor: not-allowed !important; border: none !important; }
+
+        /* PANEL DE FILTROS LAB */
+        .telemetry-panel { 
+            background: var(--luxury-white); 
+            padding: 20px 8%; 
+            display: flex; 
+            gap: 10px; 
+            border-bottom: 1px solid var(--border-refined); 
+            overflow-x: auto; 
+            scrollbar-width: none; 
+            -webkit-overflow-scrolling: touch; 
+        }
+        .telemetry-panel::-webkit-scrollbar { display: none; }
+        
+        .filter-cell { 
+            background: var(--premium-bg); 
+            border: 1px solid var(--border-refined); 
+            padding: 12px 22px; 
+            color: var(--text-body); 
+            cursor: pointer; 
+            font-size: 0.7rem; 
+            font-weight: 600; 
+            white-space: nowrap; 
+            transition: all 0.2s; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            flex-shrink: 0;
+            border-radius: 4px;
+        }
+        .filter-cell i { font-size: 0.8rem; color: var(--text-muted); }
+        .filter-cell:hover, .filter-cell.active-cell { border-color: var(--carbon-ink); color: var(--carbon-ink); background: var(--luxury-white); }
+        .filter-cell.active-cell { background: var(--engineering-orange) !important; color: var(--luxury-white) !important; border-color: var(--engineering-orange); }
+        .filter-cell.active-cell i { color: var(--luxury-white); }
+
+        .catalog-results-header { padding: 30px 8% 5px; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; background: var(--premium-bg); font-weight: 600; }
+
+        /* CONTENEDORES DE SELECCIÓN DE TALLAS */
+        .size-selector-label { font-size: 0.68rem; color: var(--text-muted); font-weight: 700; margin-bottom: 8px; display: block; }
+        .size-grid-box { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .size-chip-node { border: 1px solid var(--border-refined); background: var(--luxury-white); padding: 10px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border-radius: 4px; transition: all 0.2s; font-family: 'Chakra Petch'; min-width: 44px; text-align: center; }
+        .size-chip-node:hover { border-color: var(--carbon-ink); }
+        .size-chip-node.selected { background: var(--carbon-ink); color: var(--luxury-white); border-color: var(--carbon-ink); }
+
+        .drawer-heading { font-size: 0.65rem; color: var(--engineering-orange); margin: 20px 0 10px 0; display: block; font-weight: 700; letter-spacing: 2px; }
+
+        /* ESPACIO DETALLE COMPONENTE AVANZADO */
+        .workspace-detail { display: flex; padding: 60px 8%; gap: 60px; background: var(--luxury-white); }
+        .blueprint-left { width: 45%; background: var(--premium-bg); border: 1px solid var(--border-refined); padding: 40px; display: flex; align-items: center; justify-content: center; position: relative; border-radius: 6px; }
+        .blueprint-left img { max-width: 95%; max-height: 380px; object-fit: contain; }
+        
+        .specs-right { width: 55%; }
+        .specs-right-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-refined); padding-bottom: 15px; }
+        .part-origin { font-size: 0.75rem; color: var(--text-muted); font-family: 'Chakra Petch'; font-weight: 600; }
+        .brand-seal { background: var(--premium-bg); color: var(--carbon-ink); border: 1px solid var(--border-refined); padding: 5px 14px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; border-radius: 3px; }
+        
+        .component-title { font-size: 1.6rem; font-weight: 700; color: var(--carbon-ink); margin-bottom: 15px; line-height: 1.3; letter-spacing: -0.5px; }
+        .component-synopsis { font-size: 0.92rem; color: var(--text-body); line-height: 1.7; margin-bottom: 25px; }
+        
+        .interaction-module { display: flex; gap: 15px; align-items: center; background: var(--premium-bg); padding: 16px; border: 1px solid var(--border-refined); border-radius: 4px; width: 100%; }
+        .quantity-controller { display: flex; align-items: center; background: var(--luxury-white); border: 1px solid var(--border-refined); height: 46px; border-radius: 4px; overflow: hidden; }
+        .qty-node-btn { width: 40px; height: 100%; border: none; background: transparent; cursor: pointer; font-size: 1.1rem; color: var(--carbon-ink); transition: background 0.2s; }
+        .qty-node-btn:hover { background: var(--premium-bg); }
+        .qty-node-display { width: 45px; text-align: center; border: none; font-weight: 600; font-size: 0.95rem; color: var(--carbon-ink); }
+
+        .btn-dispatch-wa { background: #111111; color: #ffffff; border: none; padding: 16px 28px; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; font-weight: 600; transition: all 0.2s; text-decoration: none; width: 100%; border-radius: 4px; letter-spacing: 0.5px; }
+        .btn-dispatch-wa:hover { background: var(--engineering-orange); color: var(--luxury-white); }
+        .btn-dispatch-wa i { font-size: 1.3rem; color: #25D366; } 
+
+        /* TABS DATOS TÉCNICOS MATRIX */
+        .data-matrix { margin-top: 45px; }
+        .matrix-tabs { display: flex; border-bottom: 1px solid var(--border-refined); }
+        .matrix-trigger { background: none; border: none; padding: 14px 28px; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); cursor: pointer; position: relative; text-transform: uppercase; letter-spacing: 1px; }
+        .matrix-trigger.active-trigger { color: var(--carbon-ink); }
+        .matrix-trigger.active-trigger::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--engineering-orange); }
+        
+        .matrix-pane { padding: 25px 0; display: none; }
+        .matrix-pane.active-pane { display: block; }
+        .matrix-pane ul { padding-left: 20px; color: var(--text-body); font-size: 0.88rem; line-height: 1.8; }
+        .matrix-pane ul li { margin-bottom: 12px; }
+        
+        .technical-spec-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .technical-spec-table tr { border-bottom: 1px solid var(--premium-bg); }
+        .technical-spec-table td { padding: 14px 12px; }
+        .spec-label { font-size: 0.68rem; color: var(--carbon-ink); font-weight: 700; width: 35%; letter-spacing: 1px; }
+        .spec-value { color: var(--text-body); }
+
+        /* PANEL COTIZACIÓN */
+        .telemetry-cart-panel { position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100vh; background: var(--luxury-white); z-index: 4000; transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1); padding: 35px; display: flex; flex-direction: column; border-left: 1px solid var(--border-refined); box-shadow: -10px 0 40px rgba(0,0,0,0.02); }
+        .telemetry-cart-panel.active { right: 0; }
+        .cart-node-item { display: flex; gap: 16px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--premium-bg); align-items: center; }
+        .cart-node-item img { width: 65px; height: 65px; object-fit: contain; background: var(--premium-bg); padding: 8px; border: 1px solid var(--border-refined); border-radius: 4px; }
+
+        /* WHATSAPP FLOTANTE SUTIL */
+        .whatsapp-floating-action { 
+            position: fixed; 
+            bottom: 85px; 
+            right: 24px; 
+            background-color: #111111; 
+            color: #ffffff; 
+            width: 52px; 
+            height: 52px; 
+            border-radius: 50%; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-size: 1.4rem; 
+            z-index: 2000; 
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08); 
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .whatsapp-floating-action:hover { 
+            transform: translateY(-3px); 
+            background-color: var(--engineering-orange); 
+        }
+
+        /* FOOTER CORPORATIVO */
+        footer { background: var(--carbon-ink); color: #7f8c8d; padding: 70px 8% 35px; border-top: 1px solid var(--border-refined); }
+        .footer-matrix { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; border-bottom: 1px solid #1a2432; padding-bottom: 50px; }
+        .footer-unit h4 { font-size: 0.72rem; margin-bottom: 24px; color: var(--luxury-white); letter-spacing: 2px; text-transform: uppercase; }
+        .footer-unit p { font-size: 0.85rem; line-height: 1.8; color: #95a5a6; }
+        .footer-tree { list-style: none; }
+        .footer-tree li { margin-bottom: 14px; }
+        .footer-tree a { color: #95a5a6; text-decoration: none; font-size: 0.85rem; transition: color 0.2s; cursor: pointer; }
+        .footer-tree a:hover { color: var(--engineering-orange); }
+        .contact-node { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 0.85rem; color: #95a5a6; }
+        .contact-node i { color: var(--engineering-orange); font-size: 0.9rem; }
+        
+        .footer-base { padding-top: 35px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-base p { font-size: 0.78rem; color: #5f6c7d; }
+        .social-cluster { display: flex; gap: 24px; }
+        .social-cluster a { color: #5f6c7d; font-size: 1rem; transition: color 0.2s; }
+        .social-cluster a:hover { color: var(--luxury-white); }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .industrial-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 16px 5%; }
+            .nav-links, .search-wrapper-top { display: none; }
+            .mobile-search-strip { display: block; }
+            
+            .industrial-grid { 
+                grid-template-columns: repeat(2, 1fr) !important; 
+                gap: 12px !important; 
+                padding: 16px 3% 40px !important;
+            }
+            
+            .card-media-zone { aspect-ratio: 1/1 !important; padding: 14px; }
+            .card-body-zone { padding: 14px; }
+            .card-header-block { margin-bottom: 6px; gap: 6px; }
+            .card-manufacturer { font-size: 0.62rem; letter-spacing: 0.8px; }
+            .sku-indicator { font-size: 0.52rem; padding: 2px 4px; }
+            .card-body-zone h4 { font-size: 0.8rem; height: 34px; line-height: 1.3; margin-bottom: 10px; }
+            .price-tag { font-size: 0.92rem; }
+            
+            .workspace-detail { flex-direction: column; padding: 30px 5%; gap: 35px; }
+            .blueprint-left, .specs-right { width: 100%; }
+            .hamburger { display: block; }
+            .mobile-engineering-tabs { display: flex; }
+            .footer-matrix { grid-template-columns: 1fr; gap: 40px; }
+            footer { padding-bottom: 100px; }
+        }
+        @media (max-width: 480px) {
+            .industrial-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; padding: 12px 2% 35px !important; }
+            .card-body-zone { padding: 10px; }
+            .btn-action-core { padding: 10px 4px; font-size: 0.62rem; letter-spacing: 0.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mobile-drawer" style="position:fixed; top:0; left:-100%; width:100%; height:100vh; z-index:3000; display:flex; transition:left 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
+        <div style="position:absolute; inset:0; background:rgba(0,0,0,0.2); backdrop-filter:blur(4px);" onclick="toggleDrawer(false)"></div>
+        <div style="position:relative; width:85%; max-width:310px; height:100%; background:var(--luxury-white); border-right:1px solid var(--border-refined); display:flex; flex-direction:column; z-index:10; padding:30px; overflow-y:auto;">
+            
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; border-bottom:1px solid var(--border-refined); padding-bottom:20px;">
+                <div class="logo" style="font-size:1rem;">CREACTIVO<span>.</span>NAV</div>
+                <i class="fas fa-times" onclick="toggleDrawer(false)" style="color:var(--text-muted); cursor:pointer; font-size:1.2rem;"></i>
+            </div>
+            
+            <span class="drawer-heading">Líneas de Protección</span>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:25px;">
+                <div class="filter-cell" id="mb-nav-home" onclick="navigateFromDrawer('home')"><i class="fas fa-hard-hat"></i> Calzado de Planta</div>
+                <div class="filter-cell" id="mb-nav-new" onclick="navigateFromDrawer('new')"><i class="fas fa-shield-alt"></i> Serie Pro-Heavy</div>
+                <div class="filter-cell" id="mb-nav-catalog" onclick="navigateFromDrawer('catalog')"><i class="fas fa-boxes"></i> Telemetría de Lotes</div>
+            </div>
+
+            <span class="drawer-heading">Especificación Técnica</span>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:25px;">
+                <div class="filter-cell active-cell" id="mb-cat-all" onclick="filterCategoryMobile('all')"><i class="fas fa-layer-group"></i> Ver Todo</div>
+                <div class="filter-cell" id="mb-cat-Dielectrica" onclick="filterCategoryMobile('Dielectrica')"><i class="fas fa-bolt"></i> Dieléctricas</div>
+                <div class="filter-cell" id="mb-cat-Petrolera" onclick="filterCategoryMobile('Petrolera')"><i class="fas fa-oil-can"></i> Petroleras</div>
+            </div>
+
+            <span class="drawer-heading">Suelas y Compuestos</span>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <div class="filter-cell" id="mb-brand-Vibram" onclick="filterBrandMobile('Vibram')"><i class="fas fa-industry"></i> Vulcanizado Vibram</div>
+                <div class="filter-cell" id="mb-brand-Michelin" onclick="filterBrandMobile('Michelin')"><i class="fas fa-industry"></i> Grip Michelin</div>
+                <div class="filter-cell" id="mb-brand-Titanium" onclick="filterBrandMobile('Titanium')"><i class="fas fa-shield-alt"></i> Forja Titanium</div>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <div style="display:flex; align-items:center; gap:20px;">
+            <i class="fas fa-bars hamburger" onclick="toggleDrawer(true)"></i>
+            <div class="logo" onclick="navigateTo('home')">CREACTIVO<span>.</span>SAFETY</div>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a id="link-home" class="active" onclick="navigateTo('home')">Calzado de Planta</a></li>
+            <li><a id="link-new" onclick="navigateTo('new')">Serie Pro-Heavy</a></li>
+            <li><a id="link-catalog" onclick="navigateTo('catalog')">Telemetría de Lotes</a></li>
+        </ul>
+
+        <div class="search-wrapper-top">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-pc" placeholder="Ingresar código SKU o norma..." oninput="executeSearch(this.value)">
+        </div>
+        
+        <div class="cart-trigger" onclick="toggleCart(true)">
+            <i class="fas fa-boxes"></i>
+            <span class="cart-badge-count" id="global-cart-counter">0</span>
+        </div>
+    </nav>
+
+    <div class="mobile-search-strip">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-mobile" placeholder="Buscar código SKU o norma..." oninput="executeSearch(this.value)">
+    </div>
+
+    <div class="mobile-engineering-tabs">
+        <div id="tab-home" class="tab-node active" onclick="navigateTo('home')">
+            <i class="fas fa-hard-hat"></i>
+            <span class="tech-font">Líneas</span>
+        </div>
+        <div id="tab-catalog" class="tab-node" onclick="navigateTo('catalog')">
+            <i class="fas fa-boxes"></i>
+            <span class="tech-font">Catálogo</span>
+        </div>
+        <div id="tab-cart" class="tab-node" onclick="toggleCart(true)">
+            <i class="fas fa-file-invoice"></i>
+            <span class="tech-font">Dotación</span>
+        </div>
+    </div>
+
+    <a href="https://wa.me/59175179990?text=Hola%20Creactivo%2C%20necesito%20cotizacion%20corporativa%20de%20calzado%20de%20seguridad." 
+       target="_blank" class="whatsapp-floating-action">
+        <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+    </a>
+
+    <div id="view-home" class="view-segment active">
+        <header class="hero-banner">
+            <div class="hero-meta">
+                <h1>CALZADO INDUSTRIAL DE ALTO RENDIMIENTO</h1>
+                <p>Ingeniería ergonómica y blindaje estructural bajo normas internacionales ISO y ASTM.</p>
+            </div>
+        </header>
+
+        <div class="grid-header">
+            <div class="grid-title-block">
+                <span>Aislamiento Eléctrico Avanzado</span>
+                <h2>Botas Dieléctricas Certificadas</h2>
+            </div>
+        </div>
+        <section class="industrial-grid" id="grid-home-suspension"></section>
+
+        <div class="grid-header">
+            <div class="grid-title-block">
+                <span>Resistencia a Hidrocarburos y Químicos</span>
+                <h2>Línea Petrolera y Minera</h2>
+            </div>
+        </div>
+        <section class="industrial-grid" id="grid-home-frenos"></section>
+    </div>
+
+    <div id="view-new" class="view-segment">
+        <header class="hero-banner performance-bg">
+            <div class="hero-meta">
+                <h1>SERIE PRO-HEAVY TRABAJO EXTREMO</h1>
+                <p>Tolerancia máxima al impacto, flexión e impermeabilidad en terrenos hostiles.</p>
+            </div>
+        </header>
+        
+        <div class="grid-header">
+            <div class="grid-title-block">
+                <span>Nuevos Lotes Homologados</span>
+                <h2>Módulos de Máxima Protección</h2>
+            </div>
+        </div>
+        <section class="industrial-grid" id="grid-new-performance"></section>
+    </div>
+
+    <div id="view-catalog" class="view-segment">
+        <div class="telemetry-panel">
+            <div class="filter-cell active-cell" id="cell-cat-all" onclick="filterCategory('all')"><i class="fas fa-layer-group"></i> Todos</div>
+            <div class="filter-cell" id="cell-cat-Dielectrica" onclick="filterCategory('Dielectrica')"><i class="fas fa-bolt"></i> Dieléctricas</div>
+            <div class="filter-cell" id="cell-cat-Petrolera" onclick="filterCategory('Petrolera')"><i class="fas fa-oil-can"></i> Petroleras</div>
+            <div class="filter-cell" id="cell-brand-Vibram" onclick="filterBrand('Vibram')"><i class="fas fa-industry"></i> Vibram</div>
+            <div class="filter-cell" id="cell-brand-Michelin" onclick="filterBrand('Michelin')"><i class="fas fa-industry"></i> Michelin</div>
+            <div class="filter-cell" id="cell-brand-Titanium" onclick="filterBrand('Titanium')"><i class="fas fa-shield-alt"></i> Titanium</div>
+        </div>
+
+        <div class="catalog-results-header" id="results-count-tracker">Matriz de Inventario Industrial</div>
+        <section class="industrial-grid" id="grid-catalog-telemetry"></section>
+    </div>
+
+    <div id="view-detail" class="view-segment">
+        <div class="workspace-detail">
+            <div class="blueprint-left">
+                <img id="detail-display-img" src="">
+            </div>
+            
+            <div class="specs-right">
+                <div class="specs-right-header">
+                    <div class="part-origin" id="detail-part-sku"></div>
+                    <span class="brand-seal" id="detail-brand-seal"></span>
+                </div>
+                
+                <h1 class="component-title" id="detail-component-name"></h1>
+                <p class="component-synopsis" id="detail-component-desc"></p>
+
+                <div>
+                    <span class="size-selector-label">Seleccionar Talla Homologada (Nacional/EUR):</span>
+                    <div class="size-grid-box" id="detail-sizes-container"></div>
+                </div>
+
+                <div id="detail-action-control-row" style="margin-bottom:30px;"></div>
+
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                    <button class="btn-action-core" style="padding:16px; background:var(--premium-bg); color: var(--carbon-ink); border: 1px solid var(--border-refined);" onclick="alert('Descargando Certificaciones de Laboratorio...')">
+                        <i class="fas fa-file-pdf" style="color: #c92a2a; margin-right: 6px;"></i> Ficha de Certificación Técnica PDF
+                    </button>
+
+                    <button class="btn-dispatch-wa" id="detail-direct-wa-trigger">
+                        <i class="fab fa-whatsapp"></i>
+                        <div style="text-align:left; margin-left: 10px;">
+                            <span class="tech-font" style="font-size:0.55rem; display:block; opacity:0.8; color: var(--engineering-orange);">Asesoría para dotaciones corporativas</span>
+                            <span style="font-size:0.88rem; font-weight:600;">Consultar Disponibilidad Inmediata</span>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="data-matrix">
+                    <div class="matrix-tabs">
+                        <button class="matrix-trigger active-trigger" id="tab-btn-attributes" onclick="toggleMatrixTab('attributes')">Atributos</button>
+                        <button class="matrix-trigger" id="tab-btn-specs" onclick="toggleMatrixTab('specs')">Certificaciones</button>
+                    </div>
+                    
+                    <div id="matrix-pane-attributes" class="matrix-pane active-pane">
+                        <ul id="detail-bullet-attributes"></ul>
+                    </div>
+                    
+                    <div id="matrix-pane-specs" class="matrix-pane">
+                        <table class="technical-spec-table" id="detail-table-specs"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-matrix">
+            <div class="footer-unit">
+                <div class="logo" style="color:#fff; margin-bottom:20px;">CREACTIVO<span>.</span>SAFETY</div>
+                <p>Planta industrial especializada en el desarrollo de calzado de seguridad de alta resistencia y sistemas de protección biomecánica.</p>
+            </div>
+            <div class="footer-unit">
+                <h4>Líneas Técnicas</h4>
+                <ul class="footer-tree">
+                    <li><a onclick="navigateTo('home')">Calzado Dieléctrico</a></li>
+                    <li><a onclick="navigateTo('new')">Serie Hidrocarburos</a></li>
+                    <li><a onclick="navigateTo('catalog')">Inventario General</a></li>
+                </ul>
+            </div>
+            <div class="footer-unit">
+                <h4>Planta Central</h4>
+                <div class="contact-node"><i class="fas fa-map-marker-alt"></i><span>Yacuiba, Bolivia</span></div>
+                <div class="contact-node"><i class="fas fa-phone-alt"></i><span>+591 75179990</span></div>
+            </div>
+        </div>
+        <div class="footer-base">
+            <p>&copy; 2026 CREACTIVO. Todos los derechos reservados.</p>
+            <div class="social-cluster">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/59175179990" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="telemetry-cart-panel" id="cart-telemetry-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:35px; border-bottom:1px solid var(--border-refined); padding-bottom:20px;">
+            <h3 class="tech-font" style="font-size:0.85rem; color:var(--carbon-ink); font-weight: 700;">Orden de Dotación / Pedido</h3>
+            <i class="fas fa-times" onclick="toggleCart(false)" style="cursor:pointer; color:var(--text-muted); font-size: 1.1rem;"></i>
+        </div>
+        <div id="cart-nodes-wrapper" style="flex:1; overflow-y:auto;"></div>
+        <div style="padding-top:25px; border-top:1px solid var(--border-refined)">
+            <div style="display:flex; justify-content:space-between; margin-bottom:25px; font-family:'Chakra Petch';">
+                <span style="font-size:0.75rem; color:var(--text-muted); font-weight: 600;">PRESUPUESTO ESTIMADO TOTAL:</span>
+                <span id="cart-sum-display" style="font-size:1.2rem; font-weight:700; color:var(--carbon-ink);">Bs. 0.00</span>
+            </div>
+            <button class="btn-action-core" style="padding:16px; display:flex; align-items:center; justify-content:center; gap:10px; background: #25D366; color: white;" onclick="dispatchWhatsAppOrder()">
+                <i class="fab fa-whatsapp" style="font-size:1.3rem;"></i> Enviar Pedido a Planta Central
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { 
+                id: 1, section: 'suspension', brand: 'Titanium', category: 'Dielectrica', sku: 'BT-DIE-20KV', stock: 12, price: 680.00, badge: 'ASTM F2413',
+                name: 'Bota Dieléctrica de Alta Resistencia Forja Pro 20KV', 
+                desc: 'Construida en cuero full grain con aislamiento garantizado de hasta 20,000 voltios. Puntera de composite no metálica súper ligera.', 
+                sizes: [38, 39, 40, 41, 42, 43, 44],
+                bullets: [
+                    'Aislamiento 100% Certificado: Resiste entornos de alto voltaje.',
+                    'Puntera de Composite: Resistencia al impacto sin conducción térmica.',
+                    'Cuero Hidrofugado: Repele fluidos y humedad externa de forma sostenida.'
+                ],
+                specs: { 'Origen': 'Creactivo Planta 1', 'Protección': 'Dieléctrica (EH)', 'Suela': 'Poliuretano Bidensidad', 'Puntera': 'Composite Avanzado' },
+                img: 'https://vizyonindustrial.com/wp-content/uploads/2024/03/Bota-Dielectrica-Norseg-Viper.jpg' 
+            },
+            { 
+                id: 2, section: 'frenos', brand: 'Vibram', category: 'Petrolera', sku: 'BT-PET-CRUDE', stock: 25, price: 890.00, badge: 'Suela Vibram', 
+                name: 'Bota Petrolera Siderúrgica Vulcanizada Vulcan Grip', 
+                desc: 'Desarrollada para refinerías y minería extrema. Suela con compuesto italiano resistente a ácidos corrosivos e hidrocarburos.', 
+                sizes: [39, 40, 41, 42, 43],
+                bullets: [
+                    'Suela Nitrilo-Vibram: Antideslizante en superficies con crudo aceitoso.',
+                    'Plantilla Anti-perforación: Blindaje textil Kevlar de alta flexibilidad.',
+                    'Costuras en Hilo Kevlar: Cero degradación ante calor térmico directo.'
+                ],
+                specs: { 'Origen': 'Creactivo Planta 1', 'Protección': 'Resistencia Química / Hidrocarburos', 'Suela': 'Compuesto Vulcanizado', 'Puntera': 'Acero Forjado' },
+                img: 'https://sidemaq.com.bo/wp-content/uploads/2024/08/bota-petrolera-sidemaq-safety.webp' 
+            },
+            { 
+                id: 3, section: 'frenos', brand: 'Michelin', category: 'Petrolera', sku: 'BT-MIN-PRO', stock: 8, price: 950.00, badge: 'Suela Michelin', 
+                name: 'Bota Minera de Alta Caña Impermeable Terrain-X', 
+                desc: 'Máximo blindaje para frentes de trabajo bajo tierra. Membrana interna respirable y 100% a prueba de agua.', 
+                sizes: [38, 40, 41, 42, 43, 44, 45],
+                bullets: [
+                    'Tecnología Grip Michelin: Máxima tracción en barro denso y roca suelta.',
+                    'Protección Metatarsal: Resguardo de empeine contra impactos por caída de objetos.',
+                    'Reflectante de Alta Visibilidad: Insertos prismáticos de seguridad en talón.'
+                ],
+                specs: { 'Origen': 'Creactivo Planta 2', 'Protección': 'Impermeable / Minera', 'Suela': 'Caucho Técnico Michelin', 'Puntera': 'Composite Reforzado' },
+                img: 'https://www.bataindustrials.com.bo/wp-content/uploads/2021/07/3.1-3-450x450.png' 
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('creactivo_auto_cart_core')) || [];
+        let activeCategory = 'all';
+        let activeBrand = 'all';
+        let internalSearch = '';
+        let currentSelectedSize = null;
+
+        window.addEventListener('popstate', function () {
+            document.getElementById('mobile-drawer').style.left = '-100%';
+            document.getElementById('cart-telemetry-panel').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        function navigateTo(viewId) {
+            document.querySelectorAll('.view-segment').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.querySelectorAll('.mobile-engineering-tabs .tab-node').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(`view-${viewId}`).classList.add('active');
+            if(document.getElementById(`link-${viewId}`)) document.getElementById(`link-${viewId}`).classList.add('active');
+            if(document.getElementById(`tab-${viewId}`)) document.getElementById(`tab-${viewId}`).classList.add('active');
+
+            if (internalSearch === '') {
+                document.getElementById('search-pc').value = '';
+                document.getElementById('search-mobile').value = '';
+            }
+            window.scrollTo(0,0);
+        }
+
+        function navigateFromDrawer(viewId) {
+            navigateTo(viewId);
+            toggleDrawer(false);
+        }
+
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('mobile-drawer');
+            if (open) {
+                drawer.style.left = '0';
+                document.body.style.overflow = 'hidden';
+                history.pushState({ drawerActive: true }, "");
+            } else {
+                drawer.style.left = '-100%';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function toggleCart(open) {
+            const panel = document.getElementById('cart-telemetry-panel');
+            if (open) {
+                panel.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                history.pushState({ cartActive: true }, "");
+            } else {
+                panel.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function executeSearch(value) {
+            internalSearch = value.trim().toLowerCase();
+            document.getElementById('search-pc').value = value;
+            document.getElementById('search-mobile').value = value;
+
+            const currentActiveView = document.querySelector('.view-segment.active');
+            if (internalSearch !== '' && currentActiveView && currentActiveView.id !== 'view-catalog') {
+                navigateTo('catalog');
+            }
+            refreshTelemetryMatrix();
+        }
+
+        function filterCategoryMobile(cat) {
+            filterCategory(cat);
+            document.querySelectorAll('#mobile-drawer .filter-cell').forEach(c => {
+                if(c.id.startsWith('mb-cat-')) c.classList.remove('active-cell');
+            });
+            if(document.getElementById(`mb-cat-${cat}`)) document.getElementById(`mb-cat-${cat}`).classList.add('active-cell');
+            toggleDrawer(false);
+            navigateTo('catalog');
+        }
+
+        function filterBrandMobile(brand) {
+            filterBrand(brand);
+            document.querySelectorAll('#mobile-drawer .filter-cell').forEach(c => {
+                if(c.id.startsWith('mb-brand-')) c.classList.remove('active-cell');
+            });
+            if(document.getElementById(`mb-brand-${brand}`) && activeBrand !== 'all') document.getElementById(`mb-brand-${brand}`).classList.add('active-cell');
+            toggleDrawer(false);
+            navigateTo('catalog');
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.telemetry-panel .filter-cell').forEach(c => {
+                if(c.id.startsWith('cell-cat-')) c.classList.remove('active-cell');
+            });
+            if(document.getElementById(`cell-cat-${cat}`)) document.getElementById(`cell-cat-${cat}`).classList.add('active-cell');
+            refreshTelemetryMatrix();
+        }
+
+        function filterBrand(brand) {
+            if(activeBrand === brand) {
+                activeBrand = 'all';
+                if(document.getElementById(`cell-brand-${brand}`)) document.getElementById(`cell-brand-${brand}`).classList.remove('active-cell');
+            } else {
+                document.querySelectorAll('.telemetry-panel .filter-cell').forEach(c => {
+                    if(c.id.startsWith('cell-brand-')) c.classList.remove('active-cell');
+                });
+                activeBrand = brand;
+                if(document.getElementById(`cell-brand-${brand}`)) document.getElementById(`cell-brand-${brand}`).classList.add('active-cell');
+            }
+            refreshTelemetryMatrix();
+        }
+
+        function buildGrids() {
+            const hSuspension = document.getElementById('grid-home-suspension');
+            const hFrenos = document.getElementById('grid-home-frenos');
+            const pPerformance = document.getElementById('grid-new-performance');
+
+            if(hSuspension) hSuspension.innerHTML = products.filter(p => p.category === 'Dielectrica').map(p => compileCardHTML(p)).join('');
+            if(hFrenos) hFrenos.innerHTML = products.filter(p => p.category === 'Petrolera').map(p => compileCardHTML(p)).join('');
+            if(pPerformance) pPerformance.innerHTML = products.map(p => compileCardHTML(p)).join('');
+            
+            refreshTelemetryMatrix();
+        }
+
+        function compileCardHTML(p) {
+            const available = p.stock > 0;
+            const stateClass = !available ? 'status-none' : (p.stock <= 3 ? 'status-low' : '');
+            const stateText = !available ? 'Bajo Pedido' : (p.stock <= 3 ? `Reserva` : `Stock Disponible`);
+
+            return `
+                <div class="automotive-card">
+                    <div class="card-media-zone">
+                        ${p.badge ? `<span class="spec-tier-badge">${p.badge}</span>` : ''}
+                        <img src="${p.img}" alt="${p.name}" onclick="showComponentDetail(${p.id})">
+                    </div>
+                    <div class="card-body-zone">
+                        <div>
+                            <div class="card-header-block">
+                                <div class="card-manufacturer">${p.brand}</div>
+                                <span class="sku-indicator">SKU: ${p.sku}</span>
+                            </div>
+                            <h4 onclick="showComponentDetail(${p.id})">${p.name}</h4>
+                        </div>
+                        <div>
+                            <div class="card-meta-row">
+                                <span class="price-tag">Bs. ${p.price.toFixed(2)}</span>
+                                <span class="availability-status ${stateClass}">${stateText}</span>
+                            </div>
+                            <button class="btn-action-core" onclick="showComponentDetail(${p.id})">
+                                Seleccionar Talla
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function refreshTelemetryMatrix() {
+            const targetGrid = document.getElementById('grid-catalog-telemetry');
+            const counter = document.getElementById('results-count-tracker');
+            if(!targetGrid) return;
+
+            let records = products;
+
+            if(activeCategory !== 'all') records = records.filter(p => p.category === activeCategory);
+            if(activeBrand !== 'all') records = records.filter(p => p.brand === activeBrand);
+            if(internalSearch !== '') {
+                records = records.filter(p => 
+                    p.name.toLowerCase().includes(internalSearch) ||
+                    p.brand.toLowerCase().includes(internalSearch) ||
+                    p.category.toLowerCase().includes(internalSearch) ||
+                    p.sku.toLowerCase().includes(internalSearch)
+                );
+            }
+
+            counter.innerText = internalSearch !== '' ? `Filtrado por: "${internalSearch}" (${records.length} modelos)` : `Panel Central de Lotes e Inventario`;
+
+            if (activeCategory === 'all' && activeBrand === 'all' && internalSearch === '') {
+                const suspensionBlock = records.filter(p => p.category === 'Dielectrica');
+                const frenosBlock = records.filter(p => p.category === 'Petrolera');
+
+                let layoutBuffer = '';
+
+                if (suspensionBlock.length > 0) {
+                    layoutBuffer += `
+                        <div style="grid-column: 1 / -1; margin-bottom: 10px; border-bottom: 1px solid var(--border-refined); padding-bottom: 10px; margin-top:15px;">
+                            <h3 style="font-size: 0.95rem; font-weight:700; color:var(--carbon-ink); text-transform:uppercase; letter-spacing:1px;">Línea Dieléctrica Certificada</h3>
+                        </div>
+                        ${suspensionBlock.map(p => compileCardHTML(p)).join('')}
+                    `;
+                }
+
+                if (frenosBlock.length > 0) {
+                    layoutBuffer += `
+                        <div style="grid-column: 1 / -1; margin-top: 30px; margin-bottom: 10px; border-bottom: 1px solid var(--border-refined); padding-bottom: 10px;">
+                            <h3 style="font-size: 0.95rem; font-weight:700; color:var(--carbon-ink); text-transform:uppercase; letter-spacing:1px;">Línea Petrolera, Química y Minera</h3>
+                        </div>
+                        ${frenosBlock.map(p => compileCardHTML(p)).join('')}
+                    `;
+                }
+
+                targetGrid.innerHTML = layoutBuffer;
+            } else {
+                targetGrid.innerHTML = records.map(p => compileCardHTML(p)).join('') || 
+                    '<div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--text-muted); font-size:0.85rem;">No se encontraron registros en la matriz industrial.</div>';
+            }
+        }
+
+        function commitToCart(productId, quantity, size) {
+            if (!size) {
+                alert('Por favor, elija una talla antes de añadir el producto.');
+                return;
+            }
+            const targetProduct = products.find(p => p.id === productId);
+            if(!targetProduct || targetProduct.stock <= 0) return;
+
+            // Se agrupa tanto por ID de producto como por Talla seleccionada
+            const existingNode = cart.find(item => item.id === productId && item.size === size);
+            if(existingNode) {
+                if(existingNode.qty + quantity <= targetProduct.stock) {
+                    existingNode.qty += quantity;
+                } else {
+                    existingNode.qty = targetProduct.stock;
+                }
+            } else {
+                cart.push({ id: productId, qty: quantity, size: size });
+            }
+            synchronizeCartState();
+            toggleCart(true);
+        }
+
+        function alterNodeQty(productId, size, delta) {
+            const limit = products.find(p => p.id === productId);
+            const item = cart.find(i => i.id === productId && i.size === size);
+            if(!item || !limit) return;
+
+            item.qty += delta;
+            if(item.qty <= 0) {
+                cart = cart.filter(i => !(i.id === productId && i.size === size));
+            } else if (item.qty > limit.stock) {
+                item.qty = limit.stock;
+            }
+            synchronizeCartState();
+        }
+
+        function synchronizeCartState() {
+            localStorage.setItem('creactivo_auto_cart_core', JSON.stringify(cart));
+            drawCartUI();
+        }
+
+        function drawCartUI() {
+            const countMarker = document.getElementById('global-cart-counter');
+            const listWrapper = document.getElementById('cart-nodes-wrapper');
+            const totalDisplay = document.getElementById('cart-sum-display');
+            
+            let cumulativeQty = 0;
+            let cumulativeCost = 0;
+            let rawHTML = '';
+
+            cart.forEach(item => {
+                const matchingProd = products.find(p => p.id === item.id);
+                if(matchingProd) {
+                    cumulativeQty += item.qty;
+                    cumulativeCost += matchingProd.price * item.qty;
+                    rawHTML += `
+                        <div class="cart-node-item">
+                            <img src="${matchingProd.img}">
+                            <div style="flex:1;">
+                                <h5 style="font-size:0.85rem; font-weight:600; color:var(--carbon-ink); margin-bottom:4px; line-height:1.4;">${matchingProd.name}</h5>
+                                <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom: 4px;">Talla: <strong style="color:var(--carbon-ink); font-family:'Chakra Petch';">${item.size}</strong></div>
+                                <span style="font-family:'Chakra Petch'; font-size:0.85rem; color:var(--engineering-orange); font-weight:700;">Bs. ${matchingProd.price.toFixed(2)}</span>
+                                <div class="quantity-controller" style="margin-top:10px; height:28px; max-width:95px;">
+                                    <button class="qty-node-btn" style="font-size:0.8rem;" onclick="alterNodeQty(${matchingProd.id}, ${item.size}, -1)">-</button>
+                                    <input type="text" class="qty-node-display" style="font-size:0.85rem;" value="${item.qty}" readonly>
+                                    <button class="qty-node-btn" style="font-size:0.8rem;" onclick="alterNodeQty(${matchingProd.id}, ${item.size}, 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            if(countMarker) countMarker.innerText = cumulativeQty;
+            if(totalDisplay) totalDisplay.innerText = `Bs. ${cumulativeCost.toFixed(2)}`;
+            if(listWrapper) listWrapper.innerHTML = rawHTML || '<p style="color:var(--text-muted); padding:50px 0; font-size:0.85rem; text-align:center;">Ningún modelo seleccionado para cotizar.</p>';
+        }
+
+        function selectSizeNode(sizeElement, sizeValue) {
+            document.querySelectorAll('.size-chip-node').forEach(el => el.classList.remove('selected'));
+            sizeElement.classList.add('selected');
+            currentSelectedSize = sizeValue;
+        }
+
+        function showComponentDetail(id) {
+            const target = products.find(p => p.id === id);
+            if(!target) return;
+
+            currentSelectedSize = null; // Reiniciar selección de talla
+            document.getElementById('detail-display-img').src = target.img;
+            document.getElementById('detail-part-sku').innerText = `SKU Ref: ${target.sku}`;
+            document.getElementById('detail-brand-seal').innerText = target.brand;
+            document.getElementById('detail-component-name').innerText = target.name;
+            document.getElementById('detail-component-desc').innerText = target.desc;
+            
+            // Renderizar chips de tallas dinámicamente
+            const sizesContainer = document.getElementById('detail-sizes-container');
+            sizesContainer.innerHTML = target.sizes.map(size => `
+                <div class="size-chip-node" onclick="selectSizeNode(this, ${size})">${size}</div>
+            `).join('');
+
+            document.getElementById('detail-bullet-attributes').innerHTML = target.bullets.map(b => `<li>${b}</li>`).join('');
+            
+            let matrixHtml = '';
+            for(let indicator in target.specs) {
+                matrixHtml += `<tr><td class="spec-label">${indicator}</td><td class="spec-value">${target.specs[indicator]}</td></tr>`;
+            }
+            document.getElementById('detail-table-specs').innerHTML = matrixHtml;
+
+            const isAvailable = target.stock > 0;
+            document.getElementById('detail-action-control-row').innerHTML = `
+                <div class="interaction-module">
+                    <div class="quantity-controller">
+                        <button class="qty-node-btn" onclick="modifyDetailNodeQty(-1)">-</button>
+                        <input type="number" class="qty-node-display" id="detail-node-input" value="1" min="1" max="${target.stock}" readonly>
+                        <button class="qty-node-btn" onclick="modifyDetailNodeQty(1)">+</button>
+                    </div>
+                    <button class="btn-action-core ${!isAvailable ? 'disabled-state' : ''}" ${!isAvailable ? 'disabled' : ''} onclick="executeDetailCommit(${target.id})" style="max-width:260px;">
+                        ${isAvailable ? 'Añadir al Pedido' : 'Solicitar Producción Lote'}
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('detail-direct-wa-trigger').onclick = function() {
+                let sizeText = currentSelectedSize ? ` en Talla: ${currentSelectedSize}` : '';
+                const queryText = encodeURIComponent(`Hola Creactivo, solicito detalles de la bota: ${target.name} (SKU: ${target.sku})${sizeText}`);
+                window.open(`https://wa.me/59175179990?text=${queryText}`, '_blank');
+            };
+
+            navigateTo('detail');
+        }
+
+        function modifyDetailNodeQty(delta) {
+            const input = document.getElementById('detail-node-input');
+            if(!input) return;
+            let targetVal = parseInt(input.value) + delta;
+            const topLimit = parseInt(input.getAttribute('max'));
+            if(targetVal >= 1 && targetVal <= topLimit) input.value = targetVal;
+        }
+
+        function executeDetailCommit(id) {
+            if (!currentSelectedSize) {
+                alert('Debe seleccionar una talla de calzado antes de proceder.');
+                return;
+            }
+            const input = document.getElementById('detail-node-input');
+            const requestedQty = input ? parseInt(input.value) : 1;
+            commitToCart(id, requestedQty, currentSelectedSize);
+        }
+
+        function toggleMatrixTab(paneId) {
+            document.querySelectorAll('.matrix-trigger').forEach(t => t.classList.remove('active-trigger'));
+            document.querySelectorAll('.matrix-pane').forEach(p => p.classList.remove('active-pane'));
+            
+            if(document.getElementById(`tab-btn-${paneId}`)) document.getElementById(`tab-btn-${paneId}`).classList.add('active-trigger');
+            if(document.getElementById(`matrix-pane-${paneId}`)) document.getElementById(`matrix-pane-${paneId}`).classList.add('active-pane');
+        }
+
+        function dispatchWhatsAppOrder() {
+            if(cart.length === 0) return alert('La lista de dotación se encuentra vacía.');
+            
+            let structuredMessage = "*SOLICITUD DE ADQUISICIÓN / DOTACIÓN - CREACTIVO SAFETY*\n\n";
+            let aggregatedCost = 0;
+
+            cart.forEach((item, index) => {
+                const prod = products.find(p => p.id === item.id);
+                if(prod) {
+                    const rowCost = prod.price * item.qty;
+                    aggregatedCost += rowCost;
+                    structuredMessage += `${index + 1}. *${prod.name}*\n`;
+                    structuredMessage += `   Talla: ${item.size} | Cantidad: ${item.qty} pares | SKU: ${prod.sku}\n`;
+                    structuredMessage += `   Subtotal: Bs. ${rowCost.toFixed(2)}\n\n`;
+                }
+            });
+
+            structuredMessage += `*VALOR ESTIMADO TOTAL DE LA COTIZACIÓN: Bs. ${aggregatedCost.toFixed(2)}*\n\n`;
+            structuredMessage += `_Adjunto requerimiento industrial de calzado. Solicito confirmación de tiempos de entrega y disponibilidad corporativa._`;
+
+            const operationalNumber = "59175179990";
+            window.open(`https://wa.me/${operationalNumber}?text=${encodeURIComponent(structuredMessage)}`, '_blank');
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            buildGrids();
+            drawCartUI();
+        });
+    </script>
+</body>
+</html>
